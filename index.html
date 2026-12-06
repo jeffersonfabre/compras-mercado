@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#FF8A1F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -309,8 +309,8 @@ h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 .btn.dark{background:var(--ondark);color:var(--lime)}
 .chip.on{background:var(--lime);color:var(--ondark)}
 .ic{flex:none;display:block}
-.tabbar5{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(448px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;gap:4px;padding:8px;border-radius:36px;background:#1C1C1C;z-index:15;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.t5{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border-radius:28px;color:#A4A49C;font-size:12.5px;font-weight:600;padding:0 2px}
+.tabbar5{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(448px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;border-radius:36px;background:#1C1C1C;z-index:15;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.t5{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border-radius:28px;color:#A4A49C;font-size:14px;font-weight:600;padding:0 2px}
 .t5.on{background:#2E2E2E;color:#fff}
 .t5.on .ic{color:var(--lime)}
 .t5.mid{background:var(--lime);color:var(--ondark)}
@@ -418,7 +418,7 @@ h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 <input type="file" id="cupom-file" accept="image/*" hidden>
 
 <script>
-const VERSION = "3.14.0";
+const VERSION = "4.0.0";
 const KEY = "compras-mercado.v1";
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2,9);
@@ -450,17 +450,17 @@ const TONES = {
 
 // Divisão do mês: categorias, % de referência do orçamento e sugestões [item, unidade, por pessoa/mês, mínimo, condição]
 const DEFAULT_PLAN = [
-  {em:"🥩",name:"Proteínas",pct:25,items:[["Carne bovina","kg",.75,1],["Frango","kg",1.5,1],["Carne de porco","kg",.5,.5],["Peixe","kg",.5,.5],["Ovos","dz",1,1],["Linguiça","kg",.3,.5],["Embutidos (salsicha, mortadela)","pct",.5,1]]},
-  {em:"🥬",name:"Hortifrúti",pct:12,items:[["Frutas da estação","kg",2,1],["Banana","dz",1,1],["Legumes (cenoura, abobrinha, chuchu)","kg",1,1],["Batata","kg",.75,1],["Tomate","kg",.75,1],["Verduras (alface, couve)","un",2,2],["Alho","un",.5,1],["Cebola","kg",.5,1],["Cheiro-verde","un",2,2]]},
-  {em:"🥫",name:"Mercearia",pct:18,items:[["Arroz 5kg","pct",.4,1],["Feijão 1kg","pct",1,1],["Macarrão 500g","pct",1,1],["Farinha de mandioca 500g","pct",.3,1],["Açúcar 1kg","pct",.5,1],["Sal 1kg","pct",.1,1],["Óleo de soja 900ml","un",.5,1],["Azeite 500ml","un",.2,1],["Café 500g","pct",.5,1],["Molho de tomate","un",1.5,2],["Enlatados (milho, ervilha, atum)","un",1.5,2],["Grãos (lentilha, grão-de-bico)","pct",.3,1],["Temperos secos","un",.3,1]]},
-  {em:"🧀",name:"Laticínios e frios",pct:10,items:[["Leite 1L","un",4,4],["Queijo muçarela 200g","pct",1,1],["Iogurte","un",2,2],["Manteiga","un",.5,1],["Requeijão","un",.5,1],["Presunto 200g","pct",.5,1],["Peito de peru 200g","pct",.5,1]]},
-  {em:"🍞",name:"Padaria e matinais",pct:6,items:[["Pão de forma","un",1,1],["Biscoito","pct",1,1],["Torrada","pct",.3,1],["Cereal","un",.3,1],["Aveia","pct",.3,1],["Geleia","un",.2,1]]},
-  {em:"🧃",name:"Bebidas",pct:6,items:[["Água mineral (fardo)","un",1,1],["Suco","un",2,2],["Refrigerante","un",1,1],["Cerveja (lata)","un",3,0],["Chá","cx",.3,1]]},
+  {em:"🥩",name:"Proteínas",pct:25,items:[["Carne bovina","kg",.75,1],["Frango","kg",1.5,1],["Carne de porco","kg",.5,.5],["Peixe","kg",.5,.5],["Ovos","dz",1,1],["Linguiça","kg",.3,.5],["Embutidos (salsicha, mortadela)","pct",.5,1],["Carne moída","un",0,0],["Peito de frango","un",0,0],["Bacon","un",0,0],["Calabresa","un",0,0],["Salsicha","un",0,0]]},
+  {em:"🥬",name:"Hortifrúti",pct:12,items:[["Frutas da estação","kg",2,1],["Banana","dz",1,1],["Legumes (cenoura, abobrinha, chuchu)","kg",1,1],["Batata","kg",.75,1],["Tomate","kg",.75,1],["Verduras (alface, couve)","un",2,2],["Alho","un",.5,1],["Cebola","kg",.5,1],["Cheiro-verde","un",2,2],["Morango","un",0,0],["Mamão","un",0,0],["Laranja","un",0,0],["Maçã","un",0,0],["Limão","un",0,0],["Alface","un",0,0],["Brócolis","un",0,0],["Cenoura","un",0,0],["Batata doce","un",0,0]]},
+  {em:"🥫",name:"Mercearia",pct:18,items:[["Arroz","pct",.4,1],["Feijão","pct",1,1],["Macarrão","pct",1,1],["Farinha de mandioca","pct",.3,1],["Açúcar","pct",.5,1],["Sal","pct",.1,1],["Óleo","un",.5,1],["Azeite","un",.2,1],["Café","pct",.5,1],["Molho de tomate","un",1.5,2],["Enlatados (milho, ervilha, atum)","un",1.5,2],["Grãos (lentilha, grão-de-bico)","pct",.3,1],["Temperos secos","un",.3,1],["Azeitona","un",0,0],["Mostarda","un",0,0],["Ketchup","un",0,0],["Maionese","un",0,0],["Atum","un",0,0],["Milho","un",0,0],["Farofa","un",0,0],["Farinha de trigo","un",0,0],["Vinagre","un",0,0],["Tapioca","un",0,0],["Miojo","un",0,0],["Pipoca","un",0,0],["Batata palha","un",0,0],["Leite condensado","un",0,0],["Creme de leite","un",0,0],["Leite em pó","un",0,0],["Achocolatado (Nescau)","un",0,0],["Chocolate","un",0,0],["Adoçante","un",0,0]]},
+  {em:"🧀",name:"Laticínios e frios",pct:10,items:[["Leite","un",4,4],["Queijo muçarela","pct",1,1],["Iogurte","un",2,2],["Manteiga","un",.5,1],["Requeijão","un",.5,1],["Presunto","pct",.5,1],["Peito de peru","pct",.5,1],["Frios","un",0,0],["Margarina","un",0,0],["Queijo","un",0,0]]},
+  {em:"🍞",name:"Padaria e matinais",pct:6,items:[["Pão de forma","un",1,1],["Biscoito","pct",1,1],["Torrada","pct",.3,1],["Cereal","un",.3,1],["Aveia","pct",.3,1],["Geleia","un",.2,1],["Pão","un",0,0],["Bolacha","un",0,0],["Granola","un",0,0]]},
+  {em:"🧃",name:"Bebidas",pct:6,items:[["Água mineral","un",1,1],["Suco","un",2,2],["Refrigerante","un",1,1],["Cerveja","un",3,0],["Chá","cx",.3,1],["Água","un",0,0],["Água com gás","un",0,0],["Coca-Cola","un",0,0],["Vinho","un",0,0]]},
   {em:"🧊",name:"Congelados",pct:4,items:[["Pão de queijo","pct",.5,1],["Polpa de fruta","pct",1,1],["Pratos prontos","un",1,1],["Sorvete","un",.3,1]]},
-  {em:"🧽",name:"Limpeza",pct:4,items:[["Detergente","un",1,2],["Desinfetante","un",.5,1],["Multiuso","un",.3,1],["Esponja","un",1,2],["Saco de lixo","pct",.5,1],["Pano de limpeza","un",.5,1]]},
-  {em:"🧺",name:"Lavanderia",pct:3,items:[["Sabão em pó ou líquido","un",.5,1],["Amaciante","un",.5,1],["Água sanitária","un",.5,1],["Sabão em barra","un",.5,1],["Alvejante sem cloro","un",.2,1],["Tira-manchas","un",.1,1],["Prendedor de roupa","pct",0,0],["Passa-roupa","un",.1,0]]},
-  {em:"🧴",name:"Higiene pessoal",pct:7,items:[["Papel higiênico 12 rolos","pct",.5,1],["Sabonete","un",2,2],["Shampoo","un",.3,1],["Pasta de dente","un",.5,1],["Desodorante","un",.5,1],["Absorvente","pct",.5,1],["Fio dental","un",.3,1]]},
-  {em:"🧻",name:"Utilidades do lar",pct:3,items:[["Papel toalha","pct",.3,1],["Papel-alumínio","un",.2,1],["Filme PVC","un",.2,1],["Guardanapo","pct",.3,1],["Pilhas","pct",.1,0],["Lâmpadas","un",.1,0]]},
+  {em:"🧽",name:"Limpeza",pct:4,items:[["Detergente","un",1,2],["Desinfetante","un",.5,1],["Multiuso","un",.3,1],["Esponja","un",1,2],["Saco de lixo","pct",.5,1],["Pano de limpeza","un",.5,1],["Bombril","un",0,0],["Álcool","un",0,0]]},
+  {em:"🧺",name:"Lavanderia",pct:3,items:[["Sabão em pó","un",.5,1],["Amaciante","un",.5,1],["Água sanitária","un",.5,1],["Sabão em barra","un",.5,1],["Alvejante sem cloro","un",.2,1],["Tira-manchas","un",.1,1],["Prendedor de roupa","pct",0,0],["Passa-roupa","un",.1,0],["Sabão líquido","un",0,0]]},
+  {em:"🧴",name:"Higiene pessoal",pct:7,items:[["Papel higiênico","pct",.5,1],["Sabonete","un",2,2],["Shampoo","un",.3,1],["Pasta de dente","un",.5,1],["Desodorante","un",.5,1],["Absorvente","pct",.5,1],["Fio dental","un",.3,1],["Sabonete líquido","un",0,0],["Cotonete","un",0,0],["Lenço umedecido","un",0,0]]},
+  {em:"🧻",name:"Utilidades do lar",pct:3,items:[["Papel toalha","pct",.3,1],["Papel-alumínio","un",.2,1],["Filme PVC","un",.2,1],["Guardanapo","pct",.3,1],["Pilhas","pct",.1,0],["Lâmpadas","un",.1,0],["Filtro de café","un",0,0]]},
   {em:"👶",name:"Bebê",pct:2,opt:"bebe",items:[["Fralda","pct",0,4],["Lenço umedecido","pct",0,2],["Pomada para assadura","un",0,1],["Sabonete infantil","un",0,1],["Leite ou fórmula infantil","un",0,0]]},
   {em:"🐾",name:"Pet",pct:2,opt:"pet",items:[["Ração","pct",0,1],["Areia sanitária","pct",0,1],["Petisco","pct",0,1],["Tapete higiênico","pct",0,0]]},
 ].map(c=>({...c,items:c.items.map(([name,unit,pp,min,need])=>({name,unit,pp,min,...(need?{need}:{})}))}));
@@ -504,6 +504,18 @@ let S = load();
   Object.entries(OPT).forEach(([k,o])=>{if(S.plan.some(c=>c.opt===k))S[o.flag]=true});
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 })();
+(function migV4(){ // v4: nomes sem peso, produtos novos nas categorias, itens sem quantidade, sem orçamento
+  if(S.migV4)return;S.migV4=true;S.budgetOn=false;S.theme="light";
+  const nn=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const RN={"Arroz 5kg": "Arroz", "Feijão 1kg": "Feijão", "Macarrão 500g": "Macarrão", "Farinha de mandioca 500g": "Farinha de mandioca", "Açúcar 1kg": "Açúcar", "Sal 1kg": "Sal", "Óleo de soja 900ml": "Óleo", "Azeite 500ml": "Azeite", "Café 500g": "Café", "Leite 1L": "Leite", "Queijo muçarela 200g": "Queijo muçarela", "Presunto 200g": "Presunto", "Peito de peru 200g": "Peito de peru", "Papel higiênico 12 rolos": "Papel higiênico", "Água mineral (fardo)": "Água mineral", "Cerveja (lata)": "Cerveja", "Sabão em pó ou líquido": "Sabão em pó"};
+  if(S.plan){const all=()=>new Set(S.plan.flatMap(c=>c.items.map(i=>nn(i.name))));
+    S.plan.forEach(c=>c.items.forEach(it=>{const n=RN[it.name];if(n&&!all().has(nn(n)))it.name=n}));
+    const NEW={"Proteínas": ["Carne moída", "Peito de frango", "Bacon", "Calabresa", "Salsicha"], "Hortifrúti": ["Morango", "Mamão", "Laranja", "Maçã", "Limão", "Alface", "Brócolis", "Cenoura", "Batata doce"], "Mercearia": ["Azeitona", "Mostarda", "Ketchup", "Maionese", "Atum", "Milho", "Farofa", "Farinha de trigo", "Vinagre", "Tapioca", "Miojo", "Pipoca", "Batata palha", "Leite condensado", "Creme de leite", "Leite em pó", "Achocolatado (Nescau)", "Chocolate", "Adoçante"], "Laticínios e frios": ["Frios", "Margarina", "Queijo"], "Padaria e matinais": ["Pão", "Bolacha", "Granola"], "Bebidas": ["Água", "Água com gás", "Coca-Cola", "Vinho"], "Limpeza": ["Bombril", "Álcool"], "Lavanderia": ["Sabão líquido"], "Higiene pessoal": ["Sabonete líquido", "Cotonete", "Lenço umedecido"], "Utilidades do lar": ["Filtro de café"]};
+    Object.entries(NEW).forEach(([cn,names])=>{const c=S.plan.find(x=>nn(x.name)===nn(cn));if(!c)return;const have=all();
+      names.forEach(n=>{if(!have.has(nn(n))){c.items.push({name:n,unit:"un",pp:0,min:0});have.add(nn(n))}})})}
+  (S.lists||[]).forEach(l=>{if(l.closed)return;(l.items||[]).forEach(it=>{if((+it.qty||1)===1)it.unit="un"})});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+})();
 (function migFeira(){ // remove a lista "Feira" criada pela abertura das versões antigas
   if(S.migFeira)return;S.migFeira=true;
   S.lists=(S.lists||[]).filter(l=>!(l.name==="Feira"&&!l.closed));
@@ -530,7 +542,7 @@ const IDBP=new Promise(res=>{try{const r=indexedDB.open("compras-mercado",1);r.o
 async function idbGet(k){const db=await IDBP;if(!db)return null;return new Promise(res=>{try{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})}
 async function idbSet(k,v){const db=await IDBP;if(!db)return;try{db.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}}
 function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}idbSet(KEY,j)}
-function applyTheme(t){if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
+function applyTheme(){document.documentElement.dataset.theme="light"} // app só no modo claro
 const SH0=readShared();if(SH0){ui.screen="shared";ui.shared=SH0}
 applyTheme(S.onboarded?S.theme:"system");
 
@@ -557,7 +569,7 @@ function blocked(name){if(/aveia|vegetal|sem lactose|sem glúten|de soja|de coco
 /* ---------- Render ---------- */
 function render(){
   const a=$("#app");
-  const f={onb:renderOnb,home:renderHome,list:renderList,insights:renderInsights,settings:renderSettings,plan:renderPlan,pick:renderPick,shared:renderShared,lists:renderLists,shop:renderShop,history:renderHistory,nota:renderNota}[ui.screen];
+  const f={onb:renderOnb,home:renderHome,list:renderList,settings:renderSettings,plan:renderPlan,pick:renderPick,shared:renderShared,lists:renderLists,shop:renderShop,history:renderHome,nota:renderHome,insights:renderHome}[ui.screen];
   a.innerHTML=f();a.firstElementChild?.classList.add("fade");bind();
   if(ui.screen==="onb"&&!S.onboarded){S.obDraft={step:ui.step,ob:ui.ob};save()}
 }
@@ -568,7 +580,7 @@ function renderOnb(){
     <div style="width:132px;margin:20px auto 0">${MASCOT}</div>
     <h1 style="margin-top:8px;text-align:center">Compras Mercado</h1>
     <p class="hint" style="text-align:center;margin:-6px 0 0">Oi! Eu sou o Sacolito e vou te ajudar nas compras.</p>
-    <p class="sub">Monte a lista, marque no mercado e salve os preços do cupom. Para começar:</p>
+    <p class="sub">Monte a lista e vá marcando no mercado. Para começar:</p>
     <label class="field">Seu nome<input id="ob-name" value="${esc(o.name)}" placeholder="Como te chamo?" maxlength="30" autocomplete="given-name"></label>
     <div class="field">Incluir na sua divisão do mês (toque se tiver)${optChips()}<span class="isub">Só aparece a categoria que você marcar. Dá para mudar depois em Ajustes.</span></div>
     <button class="cta alt" data-act="finish">Começar</button>
@@ -594,7 +606,7 @@ const IC={trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0
 const ic=(n,sz=22)=>`<svg class="ic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const gearBtn=()=>`<button class="circbtn" data-go="settings" aria-label="Ajustes">${ic("gear")}</button>`;
 function tabs(cur){cur=({insights:"history",list:"lists",pick:"lists",plan:"lists",shopping:"shop"})[cur]||cur;
-  return `<nav class="tabbar5" aria-label="Navegação">${[["home","Home","home"],["lists","Listas","lists"],["shop","Compra","cart"],["history","Histórico","clock"],["nota","Nota","scan"]].map(([k,l,i])=>`<button class="t5 ${k==="shop"?"mid":""} ${cur===k?"on":""}" data-go="${k}" ${cur===k?'aria-current="page"':""}>${ic(i)}<span>${l}</span></button>`).join("")}</nav>`}
+  return `<nav class="tabbar5" aria-label="Navegação">${[["home","Início","home"],["lists","Listas","lists"],["shop","Compra","cart"]].map(([k,l,i])=>`<button class="t5 ${k==="shop"?"mid":""} ${cur===k?"on":""}" data-go="${k}" ${cur===k?'aria-current="page"':""}>${ic(i)}<span>${l}</span></button>`).join("")}</nav>`}
 function tabsOld(cur,fab){return `<nav class="tabbar">${fab?`<div class="fab">${fab}</div>`:""}${[["home","🗒️","Listas"],["insights","📊","Gastos"],["settings","⚙️","Ajustes"]].map(([k,i,l])=>`<button class="tab ${cur===k?"on":""}" data-go="${k}"><span>${i}</span>${l}</button>`).join("")}</nav>`}
 
 function listStats(l){const tot=l.items.length,d=l.items.filter(i=>i.done).length,v=l.items.reduce((s,i)=>s+(i.price||0)*i.qty,0);return{tot,d,v}}
@@ -645,7 +657,7 @@ function greet(){const h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa t
 function renderHome(){
   const open=S.lists.filter(l=>!l.closed),d=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   return `<div class="screen">
-    <div class="hhead"><div class="top"><span class="brand">compras mercado</span><span class="row" style="gap:8px"><button class="pillbtn" data-go="insights">${ic("chart",20)} Seus gastos</button>${gearBtn()}</span></div>
+    <div class="hhead"><div class="top"><span class="brand">compras mercado</span><span class="row" style="gap:8px">${gearBtn()}</span></div>
       <div class="date">${d.charAt(0).toUpperCase()+d.slice(1)}</div><h1>${greet()}${S.name?`,<br>${esc(S.name)}.`:"."}</h1></div>
     ${open.map(l=>`<button class="lrow" data-open="${l.id}"><b>${esc(l.name)}</b><small>${l.items.length} ${l.items.length===1?"item":"itens"}</small><span class="go">${ic("arrow")}</span></button>`).join("")}
     <button class="lrow white" data-act="pick"><b>Nova lista</b><span class="go">${ic("plus",26)}</span></button>
@@ -657,7 +669,7 @@ function renderLists(){
   return `<div class="screen"><div class="ptitle"><h1>Listas</h1>${gearBtn()}</div>
     <button class="lrow white" data-act="pick"><b>Nova lista</b><span class="go">${ic("plus",26)}</span></button>
     ${open.map(l=>{const s=listStats(l),e=estList(l.items);return `<div class="lwrap"><button class="lcard" data-open="${l.id}"><span class="top"><span>${s.tot} ${s.tot===1?"item":"itens"}${l.date?` · ${fmtD(l.date)}`:""}</span><span class="go">${ic("arrow")}</span></span>
-      <h2>${esc(l.name)}</h2><span class="stats"><span>Faltam: <b>${s.tot-s.d}</b></span><span>No carrinho: <b>${s.d}</b></span>${e?`<span>Prévia: <b>${brl(e)}</b></span>`:""}</span></button><button class="ldel" data-ldel="${l.id}" aria-label="Apagar lista ${esc(l.name)}">${ic("trash",22)}</button></div>`}).join("")
+      <h2>${esc(l.name)}</h2><span class="stats"><span>Faltam: <b>${s.tot-s.d}</b></span><span>No carrinho: <b>${s.d}</b></span></span></button><button class="ldel" data-ldel="${l.id}" aria-label="Apagar lista ${esc(l.name)}">${ic("trash",22)}</button></div>`}).join("")
       ||`<div style="width:96px;margin:12px auto 0">${MASCOT}</div><p class="hint" style="text-align:center;margin:8px 0 12px">Nenhuma lista aberta. Toque em Nova lista.</p>`}
     ${tabs("lists")}</div>`;
 }
@@ -665,12 +677,12 @@ function renderLists(){
 function renderList(){
   const l=S.lists.find(x=>x.id===ui.listId);if(!l){ui.screen="lists";return renderLists()}
   const s=listStats(l),est=estList(l.items),plan=getPlan(),hasCat=l.items.some(i=>i.cat),order=[...new Set([...plan.map(c=>c.name),...l.items.map(i=>i.cat||"Outros")])];
-  const row=i=>{const ql=fmtQty(i.qty,i.unit),real=i.done&&i.price,e=real?i.price*qf(i):estItem(i);return `<li class="ipill ${i.done?"done":""}"><button class="ck" data-toggle="${i.id}" aria-pressed="${!!i.done}" aria-label="${i.done?"Desmarcar":"Marcar"} ${esc(i.name)}">${i.done?ic("check",22):""}</button>
-    <button class="nm" data-edit="${i.id}">${esc(i.name)}${ql?`<small>${esc(ql)}</small>`:""}</button>${e?`<button class="pr" data-edit="${i.id}">${real?"":"~"}${brl(e)}</button>`:""}</li>`};
+  const row=i=>{const ql=fmtQty(i.qty,i.unit);return `<li class="ipill ${i.done?"done":""}"><button class="ck" data-toggle="${i.id}" aria-pressed="${!!i.done}" aria-label="${i.done?"Desmarcar":"Marcar"} ${esc(i.name)}">${i.done?ic("check",22):""}</button>
+    <button class="nm" data-edit="${i.id}">${esc(i.name)}${ql?`<small>${esc(ql)}</small>`:""}</button></li>`};
   const groups=hasCat?order.map(c=>{const g=l.items.filter(i=>(i.cat||"Outros")===c).sort((a,b)=>a.done-b.done);if(!g.length)return "";
     return `<p class="csec">${(plan.find(x=>x.name===c)||{}).em||"🛍️"} ${esc(c)}</p><ul class="items">${g.map(row).join("")}</ul>`}).join("")
     :`<ul class="items">${l.items.map(row).join("")}</ul>`;
-  const tot=l.closed?(l.total||doneTotal(l)):est;
+  const tot=0;
   return `<div class="screen">
     <div class="lhd"><div class="acts">${l.closed?"":`<button class="pillbtn" data-act="start-list">${ic("cart",20)} Começar compra</button>`}<button class="circbtn" data-act="share-list" aria-label="Enviar lista">${ic("share",20)}</button><button class="circbtn" data-act="list-opts" aria-label="Editar nome ou data">${ic("pencil",20)}</button></div>
       <div class="row" style="align-items:flex-end;justify-content:space-between;gap:10px"><div style="min-width:0"><h2>${esc(l.name)}</h2><div class="sub">${l.closed?`✓ Concluída${l.date?` em ${fmtD(l.date)}`:""}`:`${s.d} de ${s.tot} no carrinho${l.date?` · ${fmtD(l.date)}`:""}`}</div></div>
@@ -689,8 +701,7 @@ function renderShop(){
   const n=open.filter(l=>ui.shopSel[l.id]).length;
   return `<div class="screen"><p class="modo">● MODO COMPRA</p>
     ${open.length?`<p class="glabel">Quais listas?</p>
-    ${open.map(l=>{const on=!!ui.shopSel[l.id],s=listStats(l),e=estList(l.items.filter(i=>!i.done));return `<button class="selcard ${on?"on":""}" data-shsel="${l.id}" aria-pressed="${on}"><span style="flex:1;min-width:0"><b>${esc(l.name)}</b><small>${s.tot-s.d} ${s.tot-s.d===1?"item":"itens"} para pegar</small></span>${e?`<span style="font-weight:700;white-space:nowrap">${brl(e)}</span>`:""}<span class="ck">${on?ic("check",24):""}</span></button>`}).join("")}
-    <div class="wcard"><label class="field">Onde você vai comprar? (opcional)<input id="shop-store" placeholder="Ex.: mercado do bairro" value="${esc(ui.shopStore||"")}" maxlength="40"></label><p>Sem mercado por enquanto: a nota confirma.</p></div>
+    ${open.map(l=>{const on=!!ui.shopSel[l.id],s=listStats(l),e=0;return `<button class="selcard ${on?"on":""}" data-shsel="${l.id}" aria-pressed="${on}"><span style="flex:1;min-width:0"><b>${esc(l.name)}</b><small>${s.tot-s.d} ${s.tot-s.d===1?"item":"itens"} para pegar</small></span>${e?`<span style="font-weight:700;white-space:nowrap">${brl(e)}</span>`:""}<span class="ck">${on?ic("check",24):""}</span></button>`}).join("")}
     <div class="botbar"><button class="cta dark" data-act="shop-cancel">Cancelar</button><button class="cta" data-act="shop-start" ${n?"":"disabled"}>${ic("cart",22)} Começar</button></div>`
     :`<div class="emptycard"><div style="width:96px">${MASCOT}</div><h2>Nenhuma lista aberta</h2><p>Crie uma lista para começar a compra.</p><button class="cta" data-act="pick">${ic("plus",22)} Nova lista</button></div>`}
     ${tabs("shop")}</div>`;
@@ -699,7 +710,7 @@ function renderShopping(){
   const ls=S.lists.filter(l=>ui.shop.ids.includes(l.id)&&!l.closed);
   if(!ls.length){ui.shop=null;return renderShop()}
   const items=ls.flatMap(l=>l.items.map(i=>({...i,_l:l.id})));
-  const tot=items.length,d=items.filter(i=>i.done).length,est=items.reduce((a,i)=>a+estItem(i),0);
+  const tot=items.length,d=items.filter(i=>i.done).length,est=0;
   const plan=getPlan(),order=[...new Set([...plan.map(c=>c.name),...items.map(i=>i.cat||"Outros")])];
   const row=i=>{const ql=fmtQty(i.qty,i.unit),k=`${i._l}|${i.id}`;return `<li class="ipill ${i.done?"done":""}"><button class="ck" data-stog="${k}" aria-pressed="${!!i.done}" aria-label="${i.done?"Desmarcar":"Marcar"} ${esc(i.name)}">${i.done?ic("check",22):""}</button><button class="nm" data-stog="${k}">${esc(i.name)}${ql?`<small>${esc(ql)}</small>`:""}${ls.length>1?`<small>${esc(ls.find(x=>x.id===i._l).name)}</small>`:""}</button></li>`};
   const pend=items.filter(i=>!i.done),done=items.filter(i=>i.done);
@@ -708,7 +719,7 @@ function renderShopping(){
     <div class="lhd" style="margin:0;border-radius:32px;padding:18px 20px"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><h2>${d} de ${tot}</h2><div class="sub">no carrinho</div></div>${est?`<div class="prev"><small>PRÉVIA</small><b>${brl(est)}</b></div>`:""}</div><div class="bar"><i style="width:${tot?d/tot*100:0}%"></i></div></div>
     ${pend.length?grp(pend):`<div class="donebox"><b>Tudo no carrinho! 🎉</b>Agora é passar no caixa.</div>`}
     ${done.length?`<p class="csec" style="color:var(--muted)">No carrinho · ${done.length}</p><ul class="items">${done.map(row).join("")}</ul>`:""}
-    <div class="botbar"><button class="cta dark" data-act="shop-exit">Sair</button><button class="cta" data-act="shop-pay">${ic("scan",22)} Passei no caixa</button></div>
+    <div class="botbar"><button class="cta dark" data-act="shop-exit">Sair</button><button class="cta" data-act="shop-pay">${ic("check",22)} Terminei</button></div>
     ${tabs("shop")}</div>`;
 }
 /* ---------- Histórico ---------- */
@@ -806,13 +817,11 @@ function renderInsights(){
 function renderSettings(){
   const card=(t,b)=>`<div class="card"><p class="glabel">${t}</p>${b}</div>`,mut=t=>`<p style="margin:0;color:var(--muted);line-height:1.45">${t}</p>`;
   return `<div class="screen"><div class="topbar"><h2>Ajustes</h2></div>
-    ${card("Você",`<label class="field">Seu estado (preços médios da região)${ufSelect("st-uf","uf")}</label><label class="field">Seu nome<input id="st-name" value="${esc(S.name)}" placeholder="Como te chamo?" maxlength="30"></label>`)}
+    ${card("Você",`<label class="field">Seu nome<input id="st-name" value="${esc(S.name)}" placeholder="Como te chamo?" maxlength="30"></label>`)}
     ${card("Meus itens e categorias",`${mut(`${getPlan().length} categorias. São os itens que aparecem na Nova lista.`)}<button class="btn dark" data-act="plan-open" data-from="settings" style="align-self:flex-start">Editar itens e categorias</button>
       <div class="field">Categorias de bebê e pet (só se tiver)${optChips()}</div>
-      <div class="prow"><span>Controlar orçamento do mês</span><button class="chip ${S.budgetOn?"on":""}" data-act="budget-toggle" aria-pressed="${!!S.budgetOn}">${S.budgetOn?"Ligado":"Desligado"}</button></div>
-      ${S.budgetOn?mut(`Defina o valor e a parte de cada categoria em Editar itens e categorias.${S.budget?` Orçamento: ${brl(S.budget)}.`:""}`):""}`)}
-    ${card("Aparência",`<div class="chips">${[["system","Do aparelho"],["light","Claro"],["dark","Escuro"]].map(([k,l])=>`<button class="chip ${S.theme===k?"on":""}" data-set-theme="${k}">${l}</button>`).join("")}</div>`)}
-    ${card("Backup",`${mut("Guarde uma cópia das suas listas e preços para trocar de celular ou passar do navegador para o app instalado.")}
+`)}
+    ${card("Backup",`${mut("Guarde uma cópia das suas listas e categorias para trocar de celular ou passar do navegador para o app instalado.")}
       <div class="actions"><button class="btn dark" data-act="backup">Copiar backup</button><button class="btn" data-act="restore">Restaurar backup</button></div>
       ${S.lastBackup?`<span class="isub">Último backup: ${new Date(S.lastBackup).toLocaleDateString("pt-BR")}</span>`:""}`)}
     ${isStandalone()?"":card("Instalar no celular",`${mut("Abre direto da tela inicial, como um app, e funciona sem internet.")}<button class="btn dark" data-act="install" style="align-self:flex-start">📲 Instalar</button>`)}
@@ -830,18 +839,13 @@ function editItem(l,it){
   sheet(`<h2>Editar item</h2>
     <label class="field">Nome<input id="e-name" value="${esc(it.name)}"></label>
     <label class="field">Categoria<select id="e-cat">${[...new Set([...getPlan().map(c=>c.name),it.cat||"Outros","Outros"])].map(c=>`<option ${c===(it.cat||"Outros")?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
-    <div class="grid2"><label class="field">Quantidade<input id="e-qty" type="number" inputmode="decimal" min="0" step="any" value="${it.qty}"></label>
+    <p class="isub" style="margin:0">Quantidade e medida são opcionais.</p>
+    <div class="grid2"><label class="field">Quantidade<input id="e-qty" type="number" inputmode="decimal" min="0" step="any" value="${(+it.qty||1)===1&&(it.unit||"un")==="un"?"":it.qty}" placeholder="1"></label>
     <label class="field">Unidade<select id="e-unit">${[["un","unidade"],["kg","kg"],["g","gramas"],["pct","pacote"],["dz","dúzia"],["cx","caixa"],["L","litro"]].map(([v,t])=>`<option value="${v}" ${v===(it.unit||"un")?"selected":""}>${t}</option>`).join("")}</select></label></div>
-    <label class="field"><span id="e-plab">${it.unit==="g"?"Preço do kg (R$)":"Preço unitário (R$)"}</span><input id="e-price" type="number" inputmode="decimal" min="0" step="0.01" value="${it.price??""}" placeholder="0,00"></label>
-    <details><summary class="link" style="padding:6px 0;cursor:pointer">Mais detalhes (embalagem)</summary><div class="grid2"><label class="field">Tamanho da embalagem<input id="e-size" type="number" inputmode="decimal" min="0" value="${it.size??""}" placeholder="ex.: 500"></label>
-    <label class="field">Medida<select id="e-su">${["g","kg","ml","L","un"].map(u=>`<option ${u===(it.sizeUnit||"g")?"selected":""}>${u}</option>`).join("")}</select></label></div>
-    <p class="hint" style="margin:6px 0 0">Com o tamanho dá para saber quando a embalagem diminui sem o preço baixar.</p></details>
     <button class="cta alt" id="e-save">Salvar</button><button class="danger" id="e-del">Remover item</button>`,(el,close)=>{
-    el.querySelector("#e-unit").onchange=ev=>{el.querySelector("#e-plab").textContent=ev.target.value==="g"?"Preço do kg (R$)":"Preço unitário (R$)";const q=el.querySelector("#e-qty");if(ev.target.value==="g"&&+q.value<20)q.value=Math.round((+q.value||1)*(it.unit==="kg"?1000:100))};
+    el.querySelector("#e-unit").onchange=ev=>{const q=el.querySelector("#e-qty");if(ev.target.value==="g"&&+q.value<20)q.value=Math.round((+q.value||1)*(it.unit==="kg"?1000:100))};
     el.querySelector("#e-save").onclick=()=>{const n=el.querySelector("#e-name").value.trim();if(!n){toast("Dá um nome pro item.");return}
       it.name=n;it.cat=el.querySelector("#e-cat").value;it.qty=parseFloat(el.querySelector("#e-qty").value)||1;it.unit=el.querySelector("#e-unit").value;
-      const p=parseFloat(el.querySelector("#e-price").value);it.price=isNaN(p)?null:p;
-      const z=parseFloat(el.querySelector("#e-size").value);it.size=isNaN(z)?null:z;it.sizeUnit=el.querySelector("#e-su").value;
       save();close();render()};
     el.querySelector("#e-del").onclick=()=>{l.items=l.items.filter(x=>x!==it);save();close();render()};
   });
@@ -942,7 +946,7 @@ function bind(){
     else if(a==="shop-start"){const ids=Object.keys(ui.shopSel||{}).filter(k=>ui.shopSel[k]&&S.lists.some(x=>x.id===k&&!x.closed));if(!ids.length)return;ui.shop={ids,store:($("#shop-store")?.value||"").trim(),active:true};render();scrollTo(0,0)}
     else if(a==="shop-cancel"){ui.shopSel=null;ui.screen="home";render();scrollTo(0,0)}
     else if(a==="shop-exit"){ui.shop.active=false;render();scrollTo(0,0)}
-    else if(a==="shop-pay"){ui.cupomLists=[...ui.shop.ids];ui.cupomStore=ui.shop.store;ui.screen="nota";render();scrollTo(0,0)}
+    else if(a==="shop-pay"){const ids=[...ui.shop.ids];ids.forEach(id=>{const x=S.lists.find(y=>y.id===id);if(x)closeList(x)});ui.shop=null;ui.shopSel=null;save();ui.screen="home";render();scrollTo(0,0);toast("Compra concluída! 🎉")}
     else if(a==="shop-finish"){S.lists.filter(x=>(ui.cupomLists||[]).includes(x.id)).forEach(x=>{if(!x.store)x.store=ui.cupomStore||"";closeList(x)});ui.cupomLists=[];ui.shop=null;save();ui.screen="history";render();scrollTo(0,0);toast("Compra concluída.")}
     else if(a==="nota-close"){ui.screen=ui.shop?.active?"shop":"home";render();scrollTo(0,0)}
     else if(a==="nota-cam"||a==="nota-gal"){const f=$("#cupom-file");f.value="";if(a==="nota-cam")f.setAttribute("capture","environment");else f.removeAttribute("capture");f.click()}
@@ -1038,7 +1042,7 @@ function relation(){
   (ui.pick?.extra||[]).forEach(n=>{if(!seen.has(norm(n))){seen.add(norm(n));base.push({cat:"Outros",name:n,unit:"un"})}});
   return base;
 }
-function pickEst(pk){return Object.keys(pk.sel).reduce((a,k)=>{const nm=k.slice(k.indexOf("|")+1),u=estUnit(nm);return a+(u!=null?u*(pk.qty?.[k]||1):0)},0)}
+function pickEst(pk){return 0;return Object.keys(pk.sel).reduce((a,k)=>{const nm=k.slice(k.indexOf("|")+1),u=estUnit(nm);return a+(u!=null?u*(pk.qty?.[k]||1):0)},0)}
 function pickLabel(pk){const n=Object.keys(pk.sel).length;if(pk.editList){const e=pickEst(pk);return n?`Salvar lista · ${n} ${n>1?"itens":"item"}${e?` · ~${brl(e)}`:""}`:"Salvar lista vazia"}if(!n)return "Escolha os itens";const e=pickEst(pk);return `${pk.addTo?"Incluir":"Criar lista com"} ${n} ${n>1?"itens":"item"}${e?` · ~${brl(e)}`:""}`}
 function renderPick(){
   const pk=ui.pick,R=relation(),plan=getPlan(),cats=[...new Set(R.map(i=>i.cat))],n=Object.keys(pk.sel).length;pk.open=pk.open||{};
@@ -1049,8 +1053,7 @@ function renderPick(){
   return `<div class="screen"><div class="topbar"><button class="iconbtn" data-go="${pk.addTo?"list":"home"}" aria-label="Voltar">‹</button><h2 style="font-size:22px">${pk.editList?"Editar itens":pk.addTo?"Incluir itens":"Nova lista"}</h2><span style="width:44px"></span></div>
     ${tipBox("pick","Toque nos itens que vai comprar. Use a busca para achar rápido ou incluir um item novo.")}
     <div class="pkmeta">${pk.showMeta?`<div class="grid2" style="flex:1"><label class="field">Data<input id="pk-date" type="date" value="${pk.date}"></label><label class="field">Nome<input id="pk-name" value="${esc(pk.name)}" placeholder="${esc(defName(pk.date))}" maxlength="40"></label></div>`
-      :`<span>📅 ${pk.date===todayISO()?"Hoje":fmtD(pk.date)} · ${esc(pk.name||defName(pk.date))} · 📍 ${S.uf||DEFAULT_UF}</span><button class="link" data-act="pk-meta">mudar</button>`}</div>
-    ${pk.showMeta?`<div class="ufrow"><span>📍 Seu estado, para os preços médios</span>${ufSelect("uf-pick")}</div>`:""}
+      :`<span>📅 ${pk.date===todayISO()?"Hoje":fmtD(pk.date)} · ${esc(pk.name||defName(pk.date))}</span><button class="link" data-act="pk-meta">mudar</button>`}</div>
     <div class="pksearch"><input id="pk-q" class="padd" type="search" placeholder="🔎 Buscar ou incluir item" aria-label="Buscar ou incluir item" autocomplete="off"><button class="btn dark" id="pk-addq" hidden>+ Incluir</button></div>
     <div id="pk-list" class="group">
     ${top.length?`<div class="group pkg top"><p class="glabel">⭐ Mais comprados</p><div class="chips">${top.map(i=>chip(i.cat,i)).join("")}</div></div>`:""}
@@ -1064,7 +1067,6 @@ function renderPick(){
       :`<div class="chips">${its.map(i=>chip(c,i)).join("")}${inPlan?`<button class="chip pkplus" data-pkedit="${esc(c)}" data-pkopen="1">+ Novo item</button>`:""}</div>
         ${inPlan?`<div class="pkh"><button class="link" data-pkall>Marcar todos</button><button class="link" data-pkedit="${esc(c)}">Editar</button></div>`:""}`}</div></div>`}).join("")}
     </div>
-    <button class="btn ${pk.month?"":"dark"}" data-act="pick-month">${pk.month?"✕ Desmarcar a compra do mês":"📅 Marcar a compra do mês"}</button>
     <button class="link" data-act="plan-open" data-from="pick" style="align-self:center">🗂️ Editar itens e categorias</button>
     <div class="pickbar"><button class="cta alt" data-act="pick-go" ${n||pk.editList?"":"disabled"}>${pickLabel(pk)}</button></div></div>`;
 }
@@ -1124,7 +1126,7 @@ function pickMonth(){
 }
 function createPicked(){
   const pk=ui.pick;
-  const items=Object.entries(pk.sel).map(([k,u])=>{const i=k.indexOf("|"),cat=k.slice(0,i),name=k.slice(i+1);return{id:uid(),name,cat,unit:u||"un",qty:pk.qty?.[k]||1,price:lastPrice(name),size:null,done:false}});
+  const items=Object.entries(pk.sel).map(([k,u])=>{const i=k.indexOf("|"),cat=k.slice(0,i),name=k.slice(i+1);return{id:uid(),name,cat,unit:pk.editList?(u||"un"):"un",qty:pk.editList?(pk.qty?.[k]||1):1,price:null,size:null,done:false}});
   if(pk.editList){const tl=S.lists.find(x=>x.id===pk.addTo);if(tl){
     const want=new Map(items.map(i=>[norm(i.name),i]));const before=tl.items.length;
     tl.items=tl.items.filter(i=>want.has(norm(i.name)));const removed=before-tl.items.length;
@@ -1143,7 +1145,7 @@ function createPicked(){
 function renderPlan(){
   const P=getPlan(),sum=P.reduce((a,c)=>a+(+c.pct||0),0),B=S.budget||0,ok=Math.round(sum)===100;
   return `<div class="screen"><div class="topbar"><button class="iconbtn" data-go="${ui.planFrom==="pick"&&ui.pick?"pick":"settings"}" aria-label="Voltar">‹</button><h2 style="font-size:22px">Itens e categorias</h2><button class="link" data-act="plan-reset">Restaurar</button></div>
-    <p style="margin:0;color:var(--muted);line-height:1.45">Esses itens aparecem na <b>Nova lista</b> e na compra do mês. Mude nomes, tire ou inclua itens e organize por categoria.</p>
+    <p style="margin:0;color:var(--muted);line-height:1.45">Esses itens aparecem na <b>Nova lista</b>. Mude nomes, tire ou inclua itens e organize por categoria.</p>
     ${S.budgetOn?`<div class="card"><label class="field">Orçamento do mês (R$)<input id="p-budget" type="number" inputmode="decimal" min="0" step="10" value="${B||""}" placeholder="ex.: 1200"></label>
       <div class="pctbar" aria-hidden="true">${P.map((c,i)=>`<i style="flex:${+c.pct||0};background:var(--${COLORS[i%6]})"></i>`).join("")}</div>
       <div class="meta"><span>Soma das partes</span><span style="color:${ok?"var(--good)":"var(--bad)"}">${sum}%${ok?" ✓":" · o ideal é 100%"}</span></div>
@@ -1163,7 +1165,7 @@ function bindPlan(A){
   const b=$("#p-budget");if(b)b.onchange=()=>{S.budget=parseFloat(b.value)||0;save();render()};
   A.querySelectorAll(".pcat").forEach(card=>{const i=+card.dataset.ci;
     card.querySelector("[data-f=name]").onchange=e=>setPlan(P=>{P[i].name=e.target.value.trim()||P[i].name});
-    card.querySelector("[data-f=pct]").onchange=e=>setPlan(P=>{P[i].pct=Math.max(0,Math.min(100,Math.round(parseFloat(e.target.value)||0)))});
+    const pc=card.querySelector("[data-f=pct]");if(pc)pc.onchange=e=>setPlan(P=>{P[i].pct=Math.max(0,Math.min(100,Math.round(parseFloat(e.target.value)||0)))});
     card.querySelectorAll("[data-rm]").forEach(x=>x.onclick=()=>setPlan(P=>{P[i].items.splice(+x.dataset.rm,1)}));
     const inp=card.querySelector(".padd"),add=()=>{const v=inp.value.trim();if(!v)return;
       setPlan(P=>v.split(/[,;]/).map(t=>t.trim()).filter(Boolean).forEach(t=>P[i].items.push({name:t.charAt(0).toUpperCase()+t.slice(1),unit:"un",pp:.5,min:1})),i)};
