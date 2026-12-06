@@ -419,7 +419,7 @@ h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 <input type="file" id="cupom-file" accept="image/*" hidden>
 
 <script>
-const VERSION = "4.1.1";
+const VERSION = "4.1.2";
 const KEY = "compras-mercado.v1";
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2,9);
@@ -1073,16 +1073,16 @@ function renderPick(){
       <div class="pkhrow"><button class="pkhead" data-pktoggle="${esc(c)}" aria-expanded="${!!open}"><span>${em} ${esc(c)}</span><span class="pkcount"><span class="pkn">${m?m+" ✓":""}</span><span class="chev">›</span></span></button>${inPlan?`<button class="iconbtn sm" data-pkedit="${esc(c)}" data-pkopen="${ed?"":"1"}" aria-label="Editar a categoria ${esc(c)}">${ed?"✓":"✏️"}</button>`:""}</div>
       <div class="pkbody">${ed?`<label class="field">Nome da categoria<input class="pname" id="pk-cname" value="${esc(c)}" maxlength="40"></label><div class="chips">${its.map(i=>`<span class="chip ed">${esc(i.name)}<button data-pkrm="${esc(i.name)}" aria-label="Excluir ${esc(i.name)} de ${esc(c)}">✕</button></span>`).join("")||`<span class="isub">Nenhum item.</span>`}</div>
         <div class="adder"><input class="padd" id="pk-in" placeholder="Novo item (ex.: Morango)" aria-label="Novo item em ${esc(c)}" enterkeyhint="send" autocomplete="off"><button class="btn dark" data-pkin>Incluir</button></div>
-        <div class="pkh"><button class="link on" data-pkedit="${esc(c)}">Pronto</button></div>`
+`
       :`<div class="chips">${its.map(i=>chip(c,i)).join("")}${inPlan?`<button class="chip pkplus" data-pkedit="${esc(c)}" data-pkopen="1">+ Novo item</button>`:""}</div>
         ${inPlan?`<div class="pkh"><button class="link" data-pkall>Marcar todos</button><button class="link" data-pkedit="${esc(c)}">Editar</button></div>`:""}`}</div></div>`}).join("")}
     </div>
     <button class="link" data-act="plan-open" data-from="pick" style="align-self:center">🗂️ Editar itens e categorias</button>
-    <div class="pickbar"><button class="cta alt" data-act="pick-go" ${n||pk.editList?"":"disabled"}>${pickLabel(pk)}</button></div></div>`;
+    <div class="pickbar">${pk.edit&&plan.some(x=>x.name===pk.edit)?`<button class="cta dark" data-pkedit="${esc(pk.edit)}">✓ Concluir edição de ${esc(pk.edit)}</button>`:`<button class="cta alt" data-act="pick-go" ${n||pk.editList?"":"disabled"}>${pickLabel(pk)}</button>`}</div></div>`;
 }
 function bindPick(A){
   const pk=ui.pick;pk.open=pk.open||{};pk.qty=pk.qty||{};
-  const upd=()=>{const n=Object.keys(pk.sel).length,b=A.querySelector("[data-act=pick-go]");b.disabled=!n&&!pk.editList;b.textContent=pickLabel(pk)};
+  const upd=()=>{const n=Object.keys(pk.sel).length,b=A.querySelector("[data-act=pick-go]");if(!b)return;b.disabled=!n&&!pk.editList;b.textContent=pickLabel(pk)};
   const counts=()=>A.querySelectorAll(".pkg[data-cat]").forEach(g=>{const c=g.dataset.cat,m=Object.keys(pk.sel).filter(k=>k.startsWith(c+"|")).length,el=g.querySelector(".pkn");if(el)el.textContent=m?m+" ✓":""});
   const set=(k,u,on)=>{if(on)pk.sel[k]=u||"un";else{delete pk.sel[k];delete pk.qty[k]}
     A.querySelectorAll(".chip.pk").forEach(c=>{if(c.dataset.k===k){c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)}});counts()};
