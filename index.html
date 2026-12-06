@@ -309,7 +309,7 @@ h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 .btn.dark{background:var(--ondark);color:var(--lime)}
 .chip.on{background:var(--lime);color:var(--ondark)}
 .ic{flex:none;display:block}
-.tabbar5{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(448px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;border-radius:36px;background:#1C1C1C;z-index:15;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.tabbar5{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(448px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr;gap:4px;padding:8px;border-radius:36px;background:#1C1C1C;z-index:15;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .t5{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border-radius:28px;color:#A4A49C;font-size:14px;font-weight:600;padding:0 2px}
 .t5.on{background:#2E2E2E;color:#fff}
 .t5.on .ic{color:var(--lime)}
@@ -419,7 +419,7 @@ h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 <input type="file" id="cupom-file" accept="image/*" hidden>
 
 <script>
-const VERSION = "4.1.2";
+const VERSION = "4.2.0";
 const KEY = "compras-mercado.v1";
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2,9);
@@ -579,7 +579,7 @@ function blocked(name){if(/aveia|vegetal|sem lactose|sem glúten|de soja|de coco
 /* ---------- Render ---------- */
 function render(){
   const a=$("#app");
-  const f={onb:renderOnb,home:renderHome,list:renderList,settings:renderSettings,plan:renderPlan,pick:renderPick,shared:renderShared,lists:renderLists,shop:renderShop,history:renderHome,nota:renderHome,insights:renderHome}[ui.screen];
+  const f={onb:renderOnb,home:renderHome,list:renderList,settings:renderSettings,plan:renderPlan,pick:renderPick,shared:renderShared,lists:renderLists,shop:renderShop,history:renderHistory,nota:renderHome,insights:renderHome}[ui.screen];
   a.innerHTML=f();a.firstElementChild?.classList.add("fade");bind();
   if(ui.screen==="onb"&&!S.onboarded){S.obDraft={step:ui.step,ob:ui.ob};save()}
 }
@@ -616,7 +616,7 @@ const IC={trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0
 const ic=(n,sz=22)=>`<svg class="ic" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const gearBtn=()=>`<button class="circbtn" data-go="settings" aria-label="Ajustes">${ic("gear")}</button>`;
 function tabs(cur){cur=({insights:"history",list:"lists",pick:"lists",plan:"lists",shopping:"shop"})[cur]||cur;
-  return `<nav class="tabbar5" aria-label="Navegação">${[["home","Início","home"],["lists","Listas","lists"],["shop","Compra","cart"]].map(([k,l,i])=>`<button class="t5 ${k==="shop"?"mid":""} ${cur===k?"on":""}" data-go="${k}" ${cur===k?'aria-current="page"':""}>${ic(i)}<span>${l}</span></button>`).join("")}</nav>`}
+  return `<nav class="tabbar5" aria-label="Navegação">${[["home","Início","home"],["lists","Listas","lists"],["shop","Compra","cart"],["history","Histórico","clock"]].map(([k,l,i])=>`<button class="t5 ${k==="shop"?"mid":""} ${cur===k?"on":""}" data-go="${k}" ${cur===k?'aria-current="page"':""}>${ic(i)}<span>${l}</span></button>`).join("")}</nav>`}
 function tabsOld(cur,fab){return `<nav class="tabbar">${fab?`<div class="fab">${fab}</div>`:""}${[["home","🗒️","Listas"],["insights","📊","Gastos"],["settings","⚙️","Ajustes"]].map(([k,i,l])=>`<button class="tab ${cur===k?"on":""}" data-go="${k}"><span>${i}</span>${l}</button>`).join("")}</nav>`}
 
 function listStats(l){const tot=l.items.length,d=l.items.filter(i=>i.done).length,v=l.items.reduce((s,i)=>s+(i.price||0)*i.qty,0);return{tot,d,v}}
@@ -695,7 +695,7 @@ function renderList(){
   const tot=0;
   return `<div class="screen">
     <div class="lhd"><div class="acts">${l.closed?"":`<button class="pillbtn" data-act="start-list">${ic("cart",20)} Começar compra</button>`}<button class="circbtn" data-act="share-list" aria-label="Enviar lista">${ic("share",20)}</button><button class="circbtn" data-act="list-opts" aria-label="Editar nome ou data">${ic("pencil",20)}</button></div>
-      <div class="row" style="align-items:flex-end;justify-content:space-between;gap:10px"><div style="min-width:0"><h2>${esc(l.name)}</h2><div class="sub">${l.closed?`✓ Concluída${l.date?` em ${fmtD(l.date)}`:""}`:`${s.d} de ${s.tot} no carrinho${l.date?` · ${fmtD(l.date)}`:""}`}</div></div>
+      <div class="row" style="align-items:flex-end;justify-content:space-between;gap:10px"><div style="min-width:0"><h2>${esc(l.name)}</h2><div class="sub">${l.closed?`✓ Finalizada · ${esc(fmtWhen(l))}${goodName(l.store||"")?` · 🏪 ${esc(l.store)}`:""}`:`${s.d} de ${s.tot} no carrinho${l.date?` · ${fmtD(l.date)}`:""}`}</div></div>
         ${tot?`<div class="prev"><small>${l.closed?"TOTAL":"PRÉVIA"}</small><b>${brl(tot)}</b></div>`:""}</div>
       ${l.closed?`<div class="quick"><button data-act="reuse">🔁 Usar de novo hoje</button><button data-act="reopen">Reabrir</button></div>`
       :`<div class="addbar"><span class="tagic">${ic("tag",20)}</span><input id="add-txt" placeholder="Adicionar… ex.: 2 leite" aria-label="Adicionar item" enterkeyhint="done" autocomplete="off"><button class="plus" data-act="add" aria-label="Adicionar">${ic("plus",24)}</button></div>
@@ -712,6 +712,8 @@ function renderShop(){
   return `<div class="screen"><p class="modo">● MODO COMPRA</p>
     ${open.length?`<p class="glabel">Quais listas?</p>
     ${open.map(l=>{const on=!!ui.shopSel[l.id],s=listStats(l),e=0;return `<button class="selcard ${on?"on":""}" data-shsel="${l.id}" aria-pressed="${on}"><span style="flex:1;min-width:0"><b>${esc(l.name)}</b><small>${s.tot-s.d} ${s.tot-s.d===1?"item":"itens"} para pegar</small></span>${e?`<span style="font-weight:700;white-space:nowrap">${brl(e)}</span>`:""}<span class="ck">${on?ic("check",24):""}</span></button>`}).join("")}
+    <label class="field" style="margin-top:4px">Mercado (opcional)<input id="shop-store" list="store-list" placeholder="Ex.: Prezunic, Guanabara…" value="${esc(ui.shopStore||"")}" maxlength="40" autocomplete="off"></label>
+    <datalist id="store-list">${pastStores().map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
     <div class="botbar"><button class="cta dark" data-act="shop-cancel">Cancelar</button><button class="cta" data-act="shop-start" ${n?"":"disabled"}>${ic("cart",22)} Começar</button></div>`
     :`<div class="emptycard"><div style="width:96px">${MASCOT}</div><h2>Nenhuma lista aberta</h2><p>Crie uma lista para começar a compra.</p><button class="cta" data-act="pick">${ic("plus",22)} Nova lista</button></div>`}
     ${tabs("shop")}</div>`;
@@ -734,35 +736,33 @@ function renderShopping(){
 }
 /* ---------- Histórico ---------- */
 const fmtFull=iso=>{if(!iso)return "";const d=new Date(iso+"T12:00:00"),t=d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)};
+const fmtWhen=l=>{if(l.closedAt){const d=new Date(l.closedAt),t=d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}return fmtFull(l.date)};
+function pastStores(){const set=new Map();S.lists.forEach(l=>{const t=(l.store||"").trim();if(t&&goodName(t))set.set(t.toLowerCase(),t)});return [...set.values()]}
 function histEntries(){
-  const P=S.purchases.map((p,i)=>({...p,_i:i})).filter(p=>!p.sample);
-  S.lists.filter(l=>l.closed&&!P.some(p=>p.listId===l.id)).forEach(l=>P.push({date:l.date,total:l.total||doneTotal(l),list:l.name,listId:l.id,store:l.store||"",_l:l.id}));
-  return P.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  return S.lists.filter(l=>l.closed).sort((a,b)=>(b.closedAt||b.date||"").localeCompare(a.closedAt||a.date||""));
 }
 function renderHistory(){
-  const P=histEntries();
-  return `<div class="screen"><div class="ptitle"><div><h1>Histórico</h1><p>Cada compra concluída aparece aqui</p></div>${gearBtn()}</div>
-    <div class="actions"><button class="pillbtn" data-go="insights" style="background:var(--lime);color:#0B0B0B">${ic("chart",20)} Gastos</button><button class="pillbtn" data-act="hist-manual" style="background:#fff;color:#0B0B0B">+ Sem nota</button></div>
-    ${P.length?`<div class="hist">${P.map((p,k)=>{const nm=goodName(p.store)?p.store:"";const lst=p.list&&p.list!=="Cupom fiscal"&&p.list!=="Sem nota"?p.list:"";
-      return `<button class="hrow" data-hist="${k}"><span><b>${nm?esc(nm):`<span style="color:var(--muted)">Mercado não informado</span>`}</b><small>${esc(fmtFull(p.date))}${lst?` · ${esc(lst)}`:""}</small></span><span class="htot">${p.total?brl(p.total):"—"}</span></button>`}).join("")}</div>
-      <p class="hint" style="text-align:center;margin:0">Toque numa compra para corrigir o mercado, a data ou o total.</p>`
-    :`<div class="emptycard"><h2>Nenhuma compra ainda</h2><p>Leia a nota fiscal no fim da compra.<br>O app guarda os itens e os preços.</p><button class="cta" data-go="nota">${ic("scan",22)} Ler nota</button></div>`}
+  const L=histEntries();
+  return `<div class="screen"><div class="ptitle"><div><h1>Histórico</h1><p>Compras finalizadas</p></div>${gearBtn()}</div>
+    ${L.length?`<div class="hist">${L.map(l=>{const nm=goodName(l.store||"")?l.store:"",s=listStats(l);
+      return `<button class="hrow" data-hist="${l.id}"><span><b>${nm?"🏪 "+esc(nm):`<span style="color:var(--muted)">Mercado não informado</span>`}</b><small>${esc(fmtWhen(l))}</small><small>${esc(l.name)} · ${s.d} de ${s.tot} ${s.tot===1?"item":"itens"}</small></span><span class="htot">✓</span></button>`}).join("")}</div>
+      <p class="hint" style="text-align:center;margin:0">Toque numa compra para ver os itens, mudar o mercado ou usar a lista de novo.</p>`
+    :`<div class="emptycard"><div style="width:96px">${MASCOT}</div><h2>Nenhuma compra finalizada</h2><p>Quando terminar uma compra no modo Compra, ela aparece aqui com data, hora e mercado.</p></div>`}
     ${tabs("history")}</div>`;
 }
-function editPurchase(k){
-  const e=histEntries()[k];if(!e)return;const p=e._i!=null?S.purchases[e._i]:null,l=S.lists.find(x=>x.id===(e.listId||e._l));
-  sheet(`<h2>Compra</h2>
-    <label class="field">Mercado<input id="h-store" value="${esc(goodName(e.store)?e.store:"")}" placeholder="Nome do mercado, ex.: Prezunic" maxlength="40"></label>
-    <div class="grid2"><label class="field">Data<input id="h-date" type="date" value="${e.date||todayISO()}"></label><label class="field">Total (R$)<input id="h-total" type="number" inputmode="decimal" step="0.01" min="0" value="${e.total?(+e.total).toFixed(2):""}"></label></div>
-    <button class="cta" id="h-save">Salvar</button>${l?`<button class="btn" id="h-open" style="align-self:center">Ver itens da lista</button>`:""}<button class="danger" id="h-del" style="align-self:center">Excluir do histórico</button>`,(el,close)=>{
-    el.querySelector("#h-save").onclick=()=>{const st=el.querySelector("#h-store").value.trim(),dt=el.querySelector("#h-date").value||e.date,tt=parseFloat(el.querySelector("#h-total").value);
-      if(p){p.store=st;p.date=dt;if(tt>=0)p.total=tt}
-      if(l){l.store=st;l.date=dt;if(tt>=0&&!p)l.total=tt}
-      S.history.forEach(h=>{if(e.date&&h.date===e.date&&(h.store===e.store||(!goodName(h.store)&&!goodName(e.store))))h.store=st});
-      save();close();render();toast("Compra atualizada.")};
-    const op=el.querySelector("#h-open");if(op)op.onclick=()=>{close();ui.listId=l.id;ui.screen="list";render();scrollTo(0,0)};
+function editPurchase(id){
+  const l=S.lists.find(x=>x.id===id&&x.closed);if(!l)return;
+  sheet(`<h2>${esc(l.name)}</h2><p style="color:var(--muted);margin:0">Finalizada: ${esc(fmtWhen(l))}</p>
+    <label class="field">Mercado (opcional)<input id="h-store" list="store-list2" value="${esc(goodName(l.store||"")?l.store:"")}" placeholder="Ex.: Prezunic" maxlength="40" autocomplete="off"></label>
+    <datalist id="store-list2">${pastStores().map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+    <button class="cta" id="h-save">Salvar</button>
+    <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="h-open">Ver itens</button><button class="btn" id="h-reuse">🔁 Usar de novo</button></div>
+    <button class="danger" id="h-del" style="align-self:center">Excluir do histórico</button>`,(el,close)=>{
+    el.querySelector("#h-save").onclick=()=>{l.store=el.querySelector("#h-store").value.trim();save();close();render();toast("Compra atualizada.")};
+    el.querySelector("#h-open").onclick=()=>{close();ui.listId=l.id;ui.screen="list";render();scrollTo(0,0)};
+    el.querySelector("#h-reuse").onclick=()=>{close();reuseList(l)};
     const del=el.querySelector("#h-del");let armed=false;del.onclick=()=>{if(!armed){armed=true;del.textContent="Toque de novo para excluir";return}
-      if(p)S.purchases.splice(e._i,1);if(l&&!p){l.closed=false;l.stage="mercado"}save();close();render();toast("Excluída do histórico.")};
+      S.lists=S.lists.filter(x=>x!==l);S.purchases=S.purchases.filter(p=>p.listId!==l.id);save();close();render();toast("Excluída do histórico.")};
   });
 }
 function manualPurchase(){
@@ -956,7 +956,7 @@ function bind(){
     else if(a==="shop-start"){const ids=Object.keys(ui.shopSel||{}).filter(k=>ui.shopSel[k]&&S.lists.some(x=>x.id===k&&!x.closed));if(!ids.length)return;ui.shop={ids,store:($("#shop-store")?.value||"").trim(),active:true};render();scrollTo(0,0)}
     else if(a==="shop-cancel"){ui.shopSel=null;ui.screen="home";render();scrollTo(0,0)}
     else if(a==="shop-exit"){ui.shop.active=false;render();scrollTo(0,0)}
-    else if(a==="shop-pay"){const ids=[...ui.shop.ids];ids.forEach(id=>{const x=S.lists.find(y=>y.id===id);if(x)closeList(x)});ui.shop=null;ui.shopSel=null;save();ui.screen="home";render();scrollTo(0,0);toast("Compra concluída! 🎉")}
+    else if(a==="shop-pay"){const ids=[...ui.shop.ids],now=new Date(),st=ui.shop.store||"";ids.forEach(id=>{const x=S.lists.find(y=>y.id===id);if(x){if(st)x.store=st;x.closedAt=now.toISOString();x.date=todayISO();closeList(x)}});ui.shop=null;ui.shopSel=null;ui.shopStore="";save();ui.screen="history";render();scrollTo(0,0);toast("Compra concluída e guardada no histórico! 🎉")}
     else if(a==="shop-finish"){S.lists.filter(x=>(ui.cupomLists||[]).includes(x.id)).forEach(x=>{if(!x.store)x.store=ui.cupomStore||"";closeList(x)});ui.cupomLists=[];ui.shop=null;save();ui.screen="history";render();scrollTo(0,0);toast("Compra concluída.")}
     else if(a==="nota-close"){ui.screen=ui.shop?.active?"shop":"home";render();scrollTo(0,0)}
     else if(a==="nota-cam"||a==="nota-gal"){const f=$("#cupom-file");f.value="";if(a==="nota-cam")f.setAttribute("capture","environment");else f.removeAttribute("capture");f.click()}
@@ -990,7 +990,7 @@ function bind(){
   A.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{const it=l.items.find(i=>i.id===b.dataset.toggle);it.done=!it.done;save();const y=scrollY;render();scrollTo(0,y)});
   A.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editItem(l,l.items.find(i=>i.id===b.dataset.edit)));
   A.querySelectorAll("[data-sugg]").forEach(b=>b.onclick=()=>{l.items.unshift({id:uid(),name:b.dataset.sugg,qty:1,price:null,size:null,unit:"un",done:false});save();render()});
-  A.querySelectorAll("[data-hist]").forEach(b=>b.onclick=()=>editPurchase(+b.dataset.hist));
+  A.querySelectorAll("[data-hist]").forEach(b=>b.onclick=()=>editPurchase(b.dataset.hist));
   A.querySelectorAll("[data-shsel]").forEach(b=>b.onclick=()=>{ui.shopSel=ui.shopSel||{};ui.shopSel[b.dataset.shsel]=!ui.shopSel[b.dataset.shsel];ui.shopStore=$("#shop-store")?.value||"";render()});
   A.querySelectorAll("[data-stog]").forEach(b=>b.onclick=()=>{const [lid,iid]=b.dataset.stog.split("|"),ll=S.lists.find(x=>x.id===lid),it=ll&&ll.items.find(i=>i.id===iid);if(!it)return;it.done=!it.done;save();const y=scrollY;render();scrollTo(0,y)});
   A.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>{l.stage=b.dataset.stage;save();render();scrollTo(0,0)});
