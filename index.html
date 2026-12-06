@@ -338,6 +338,7 @@ h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 .sacolito .bubble:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.sacolito .sbag{animation:none}}
+.backbtn{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 18px 0 12px;border-radius:999px;background:var(--card);border:2px solid var(--line);color:var(--fg);font-weight:700;font-size:16px;flex:none}.backbtn:active{transform:scale(.96)}
 .lwrap{position:relative}
 .ldel{position:absolute;top:26px;right:92px;width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.08);color:var(--ondark);display:grid;place-items:center}
 .ldel.armed{width:auto;padding:0 14px;background:#C62828;color:#fff;font-weight:700;font-size:14px}
@@ -418,7 +419,7 @@ h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 <input type="file" id="cupom-file" accept="image/*" hidden>
 
 <script>
-const VERSION = "4.0.0";
+const VERSION = "4.1.0";
 const KEY = "compras-mercado.v1";
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2,9);
@@ -450,9 +451,9 @@ const TONES = {
 
 // Divisão do mês: categorias, % de referência do orçamento e sugestões [item, unidade, por pessoa/mês, mínimo, condição]
 const DEFAULT_PLAN = [
-  {em:"🥩",name:"Proteínas",pct:25,items:[["Carne bovina","kg",.75,1],["Frango","kg",1.5,1],["Carne de porco","kg",.5,.5],["Peixe","kg",.5,.5],["Ovos","dz",1,1],["Linguiça","kg",.3,.5],["Embutidos (salsicha, mortadela)","pct",.5,1],["Carne moída","un",0,0],["Peito de frango","un",0,0],["Bacon","un",0,0],["Calabresa","un",0,0],["Salsicha","un",0,0]]},
-  {em:"🥬",name:"Hortifrúti",pct:12,items:[["Frutas da estação","kg",2,1],["Banana","dz",1,1],["Legumes (cenoura, abobrinha, chuchu)","kg",1,1],["Batata","kg",.75,1],["Tomate","kg",.75,1],["Verduras (alface, couve)","un",2,2],["Alho","un",.5,1],["Cebola","kg",.5,1],["Cheiro-verde","un",2,2],["Morango","un",0,0],["Mamão","un",0,0],["Laranja","un",0,0],["Maçã","un",0,0],["Limão","un",0,0],["Alface","un",0,0],["Brócolis","un",0,0],["Cenoura","un",0,0],["Batata doce","un",0,0]]},
-  {em:"🥫",name:"Mercearia",pct:18,items:[["Arroz","pct",.4,1],["Feijão","pct",1,1],["Macarrão","pct",1,1],["Farinha de mandioca","pct",.3,1],["Açúcar","pct",.5,1],["Sal","pct",.1,1],["Óleo","un",.5,1],["Azeite","un",.2,1],["Café","pct",.5,1],["Molho de tomate","un",1.5,2],["Enlatados (milho, ervilha, atum)","un",1.5,2],["Grãos (lentilha, grão-de-bico)","pct",.3,1],["Temperos secos","un",.3,1],["Azeitona","un",0,0],["Mostarda","un",0,0],["Ketchup","un",0,0],["Maionese","un",0,0],["Atum","un",0,0],["Milho","un",0,0],["Farofa","un",0,0],["Farinha de trigo","un",0,0],["Vinagre","un",0,0],["Tapioca","un",0,0],["Miojo","un",0,0],["Pipoca","un",0,0],["Batata palha","un",0,0],["Leite condensado","un",0,0],["Creme de leite","un",0,0],["Leite em pó","un",0,0],["Achocolatado (Nescau)","un",0,0],["Chocolate","un",0,0],["Adoçante","un",0,0]]},
+  {em:"🥩",name:"Proteínas",pct:25,items:[["Carne bovina","kg",.75,1],["Frango","kg",1.5,1],["Carne de porco","kg",.5,.5],["Peixe","kg",.5,.5],["Ovos","dz",1,1],["Linguiça","kg",.3,.5],["Mortadela","pct",.5,1],["Carne moída","un",0,0],["Peito de frango","un",0,0],["Bacon","un",0,0],["Calabresa","un",0,0],["Salsicha","un",0,0]]},
+  {em:"🥬",name:"Hortifrúti",pct:12,items:[["Frutas","kg",2,1],["Banana","dz",1,1],["Abobrinha","kg",1,1],["Chuchu","kg",1,1],["Batata","kg",.75,1],["Tomate","kg",.75,1],["Couve","un",2,2],["Alho","un",.5,1],["Cebola","kg",.5,1],["Cheiro-verde","un",2,2],["Morango","un",0,0],["Mamão","un",0,0],["Laranja","un",0,0],["Maçã","un",0,0],["Limão","un",0,0],["Alface","un",0,0],["Brócolis","un",0,0],["Cenoura","un",0,0],["Batata doce","un",0,0]]},
+  {em:"🥫",name:"Mercearia",pct:18,items:[["Arroz","pct",.4,1],["Feijão","pct",1,1],["Macarrão","pct",1,1],["Farinha de mandioca","pct",.3,1],["Açúcar","pct",.5,1],["Sal","pct",.1,1],["Óleo","un",.5,1],["Azeite","un",.2,1],["Café","pct",.5,1],["Molho de tomate","un",1.5,2],["Ervilha","un",1.5,2],["Lentilha","pct",.3,1],["Grão-de-bico","pct",.3,1],["Temperos secos","un",.3,1],["Azeitona","un",0,0],["Mostarda","un",0,0],["Ketchup","un",0,0],["Maionese","un",0,0],["Atum","un",0,0],["Milho","un",0,0],["Farofa","un",0,0],["Farinha de trigo","un",0,0],["Vinagre","un",0,0],["Tapioca","un",0,0],["Miojo","un",0,0],["Pipoca","un",0,0],["Batata palha","un",0,0],["Leite condensado","un",0,0],["Creme de leite","un",0,0],["Leite em pó","un",0,0],["Achocolatado","un",0,0],["Chocolate","un",0,0],["Adoçante","un",0,0]]},
   {em:"🧀",name:"Laticínios e frios",pct:10,items:[["Leite","un",4,4],["Queijo muçarela","pct",1,1],["Iogurte","un",2,2],["Manteiga","un",.5,1],["Requeijão","un",.5,1],["Presunto","pct",.5,1],["Peito de peru","pct",.5,1],["Frios","un",0,0],["Margarina","un",0,0],["Queijo","un",0,0]]},
   {em:"🍞",name:"Padaria e matinais",pct:6,items:[["Pão de forma","un",1,1],["Biscoito","pct",1,1],["Torrada","pct",.3,1],["Cereal","un",.3,1],["Aveia","pct",.3,1],["Geleia","un",.2,1],["Pão","un",0,0],["Bolacha","un",0,0],["Granola","un",0,0]]},
   {em:"🧃",name:"Bebidas",pct:6,items:[["Água mineral","un",1,1],["Suco","un",2,2],["Refrigerante","un",1,1],["Cerveja","un",3,0],["Chá","cx",.3,1],["Água","un",0,0],["Água com gás","un",0,0],["Coca-Cola","un",0,0],["Vinho","un",0,0]]},
@@ -461,7 +462,7 @@ const DEFAULT_PLAN = [
   {em:"🧺",name:"Lavanderia",pct:3,items:[["Sabão em pó","un",.5,1],["Amaciante","un",.5,1],["Água sanitária","un",.5,1],["Sabão em barra","un",.5,1],["Alvejante sem cloro","un",.2,1],["Tira-manchas","un",.1,1],["Prendedor de roupa","pct",0,0],["Passa-roupa","un",.1,0],["Sabão líquido","un",0,0]]},
   {em:"🧴",name:"Higiene pessoal",pct:7,items:[["Papel higiênico","pct",.5,1],["Sabonete","un",2,2],["Shampoo","un",.3,1],["Pasta de dente","un",.5,1],["Desodorante","un",.5,1],["Absorvente","pct",.5,1],["Fio dental","un",.3,1],["Sabonete líquido","un",0,0],["Cotonete","un",0,0],["Lenço umedecido","un",0,0]]},
   {em:"🧻",name:"Utilidades do lar",pct:3,items:[["Papel toalha","pct",.3,1],["Papel-alumínio","un",.2,1],["Filme PVC","un",.2,1],["Guardanapo","pct",.3,1],["Pilhas","pct",.1,0],["Lâmpadas","un",.1,0],["Filtro de café","un",0,0]]},
-  {em:"👶",name:"Bebê",pct:2,opt:"bebe",items:[["Fralda","pct",0,4],["Lenço umedecido","pct",0,2],["Pomada para assadura","un",0,1],["Sabonete infantil","un",0,1],["Leite ou fórmula infantil","un",0,0]]},
+  {em:"👶",name:"Bebê",pct:2,opt:"bebe",items:[["Fralda","pct",0,4],["Lenço umedecido","pct",0,2],["Pomada para assadura","un",0,1],["Sabonete infantil","un",0,1],["Fórmula infantil","un",0,0]]},
   {em:"🐾",name:"Pet",pct:2,opt:"pet",items:[["Ração","pct",0,1],["Areia sanitária","pct",0,1],["Petisco","pct",0,1],["Tapete higiênico","pct",0,0]]},
 ].map(c=>({...c,items:c.items.map(([name,unit,pp,min,need])=>({name,unit,pp,min,...(need?{need}:{})}))}));
 const OPT={bebe:{flag:"hasBebe",label:"👶 Bebê",name:"Bebê",re:/^\s*(beb[eê]s?|fraldas?)\s*$/i},pet:{flag:"hasPet",label:"🐾 Pet",name:"Pet",re:/^\s*(pets?|animais?|bichos?)\s*$/i}};
@@ -510,10 +511,19 @@ let S = load();
   const RN={"Arroz 5kg": "Arroz", "Feijão 1kg": "Feijão", "Macarrão 500g": "Macarrão", "Farinha de mandioca 500g": "Farinha de mandioca", "Açúcar 1kg": "Açúcar", "Sal 1kg": "Sal", "Óleo de soja 900ml": "Óleo", "Azeite 500ml": "Azeite", "Café 500g": "Café", "Leite 1L": "Leite", "Queijo muçarela 200g": "Queijo muçarela", "Presunto 200g": "Presunto", "Peito de peru 200g": "Peito de peru", "Papel higiênico 12 rolos": "Papel higiênico", "Água mineral (fardo)": "Água mineral", "Cerveja (lata)": "Cerveja", "Sabão em pó ou líquido": "Sabão em pó"};
   if(S.plan){const all=()=>new Set(S.plan.flatMap(c=>c.items.map(i=>nn(i.name))));
     S.plan.forEach(c=>c.items.forEach(it=>{const n=RN[it.name];if(n&&!all().has(nn(n)))it.name=n}));
-    const NEW={"Proteínas": ["Carne moída", "Peito de frango", "Bacon", "Calabresa", "Salsicha"], "Hortifrúti": ["Morango", "Mamão", "Laranja", "Maçã", "Limão", "Alface", "Brócolis", "Cenoura", "Batata doce"], "Mercearia": ["Azeitona", "Mostarda", "Ketchup", "Maionese", "Atum", "Milho", "Farofa", "Farinha de trigo", "Vinagre", "Tapioca", "Miojo", "Pipoca", "Batata palha", "Leite condensado", "Creme de leite", "Leite em pó", "Achocolatado (Nescau)", "Chocolate", "Adoçante"], "Laticínios e frios": ["Frios", "Margarina", "Queijo"], "Padaria e matinais": ["Pão", "Bolacha", "Granola"], "Bebidas": ["Água", "Água com gás", "Coca-Cola", "Vinho"], "Limpeza": ["Bombril", "Álcool"], "Lavanderia": ["Sabão líquido"], "Higiene pessoal": ["Sabonete líquido", "Cotonete", "Lenço umedecido"], "Utilidades do lar": ["Filtro de café"]};
+    const NEW={"Proteínas": ["Carne moída", "Peito de frango", "Bacon", "Calabresa", "Salsicha"], "Hortifrúti": ["Morango", "Mamão", "Laranja", "Maçã", "Limão", "Alface", "Brócolis", "Cenoura", "Batata doce"], "Mercearia": ["Azeitona", "Mostarda", "Ketchup", "Maionese", "Atum", "Milho", "Farofa", "Farinha de trigo", "Vinagre", "Tapioca", "Miojo", "Pipoca", "Batata palha", "Leite condensado", "Creme de leite", "Leite em pó", "Achocolatado", "Chocolate", "Adoçante"], "Laticínios e frios": ["Frios", "Margarina", "Queijo"], "Padaria e matinais": ["Pão", "Bolacha", "Granola"], "Bebidas": ["Água", "Água com gás", "Coca-Cola", "Vinho"], "Limpeza": ["Bombril", "Álcool"], "Lavanderia": ["Sabão líquido"], "Higiene pessoal": ["Sabonete líquido", "Cotonete", "Lenço umedecido"], "Utilidades do lar": ["Filtro de café"]};
     Object.entries(NEW).forEach(([cn,names])=>{const c=S.plan.find(x=>nn(x.name)===nn(cn));if(!c)return;const have=all();
       names.forEach(n=>{if(!have.has(nn(n))){c.items.push({name:n,unit:"un",pp:0,min:0});have.add(nn(n))}})})}
   (S.lists||[]).forEach(l=>{if(l.closed)return;(l.items||[]).forEach(it=>{if((+it.qty||1)===1)it.unit="un"})});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+})();
+(function migV41(){ // v4.1: um produto por item (separa os nomes que juntavam dois ou mais)
+  if(S.migV41)return;S.migV41=true;if(!S.plan)return;
+  const nn=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const SPLIT={"Embutidos (salsicha, mortadela)": ["Mortadela", "Salsicha"], "Legumes (cenoura, abobrinha, chuchu)": ["Cenoura", "Abobrinha", "Chuchu"], "Verduras (alface, couve)": ["Alface", "Couve"], "Enlatados (milho, ervilha, atum)": ["Milho", "Ervilha", "Atum"], "Grãos (lentilha, grão-de-bico)": ["Lentilha", "Grão-de-bico"], "Achocolatado (Nescau)": ["Achocolatado"], "Leite ou fórmula infantil": ["Fórmula infantil"], "Frutas da estação": ["Frutas"]};
+  const have=()=>new Set(S.plan.flatMap(c=>c.items.map(i=>nn(i.name))));
+  S.plan.forEach(c=>{for(let k=c.items.length-1;k>=0;k--){const it=c.items[k],parts=SPLIT[it.name];if(!parts)continue;
+    c.items.splice(k,1);const h=have();const add=parts.filter(n=>!h.has(nn(n))).map(n=>({...it,name:n}));c.items.splice(k,0,...add)}});
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 })();
 (function migFeira(){ // remove a lista "Feira" criada pela abertura das versões antigas
@@ -1050,7 +1060,7 @@ function renderPick(){
   const freq={};S.lists.forEach(l=>l.items.forEach(i=>{const k=norm(i.name);freq[k]=(freq[k]||0)+1}));
   const seen=new Set(),top=R.filter(i=>freq[norm(i.name)]&&!seen.has(norm(i.name))&&seen.add(norm(i.name))).sort((a,b)=>freq[norm(b.name)]-freq[norm(a.name)]).slice(0,12);
   const cnt=c=>Object.keys(pk.sel).filter(k=>k.startsWith(c+"|")).length;
-  return `<div class="screen"><div class="topbar"><button class="iconbtn" data-go="${pk.addTo?"list":"home"}" aria-label="Voltar">‹</button><h2 style="font-size:22px">${pk.editList?"Editar itens":pk.addTo?"Incluir itens":"Nova lista"}</h2><span style="width:44px"></span></div>
+  return `<div class="screen"><div class="topbar"><button class="backbtn" data-go="${pk.addTo?"list":"home"}" aria-label="Voltar">${ic("back",22)}<span>Voltar</span></button><h2 style="font-size:22px">${pk.editList?"Editar itens":pk.addTo?"Incluir itens":"Nova lista"}</h2><span style="width:44px"></span></div>
     ${tipBox("pick","Toque nos itens que vai comprar. Use a busca para achar rápido ou incluir um item novo.")}
     <div class="pkmeta">${pk.showMeta?`<div class="grid2" style="flex:1"><label class="field">Data<input id="pk-date" type="date" value="${pk.date}"></label><label class="field">Nome<input id="pk-name" value="${esc(pk.name)}" placeholder="${esc(defName(pk.date))}" maxlength="40"></label></div>`
       :`<span>📅 ${pk.date===todayISO()?"Hoje":fmtD(pk.date)} · ${esc(pk.name||defName(pk.date))}</span><button class="link" data-act="pk-meta">mudar</button>`}</div>
@@ -1144,7 +1154,7 @@ function createPicked(){
 /* ---------- Tela: divisão do mês (editável) ---------- */
 function renderPlan(){
   const P=getPlan(),sum=P.reduce((a,c)=>a+(+c.pct||0),0),B=S.budget||0,ok=Math.round(sum)===100;
-  return `<div class="screen"><div class="topbar"><button class="iconbtn" data-go="${ui.planFrom==="pick"&&ui.pick?"pick":"settings"}" aria-label="Voltar">‹</button><h2 style="font-size:22px">Itens e categorias</h2><button class="link" data-act="plan-reset">Restaurar</button></div>
+  return `<div class="screen"><div class="topbar"><button class="backbtn" data-go="${ui.planFrom==="pick"&&ui.pick?"pick":"settings"}" aria-label="Voltar">${ic("back",22)}<span>Voltar</span></button><h2 style="font-size:22px">Categorias</h2><button class="link" data-act="plan-reset">Restaurar</button></div>
     <p style="margin:0;color:var(--muted);line-height:1.45">Esses itens aparecem na <b>Nova lista</b>. Mude nomes, tire ou inclua itens e organize por categoria.</p>
     ${S.budgetOn?`<div class="card"><label class="field">Orçamento do mês (R$)<input id="p-budget" type="number" inputmode="decimal" min="0" step="10" value="${B||""}" placeholder="ex.: 1200"></label>
       <div class="pctbar" aria-hidden="true">${P.map((c,i)=>`<i style="flex:${+c.pct||0};background:var(--${COLORS[i%6]})"></i>`).join("")}</div>
